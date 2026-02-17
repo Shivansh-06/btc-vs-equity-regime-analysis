@@ -1,0 +1,28 @@
+# experiments/config.yaml
+
+data:
+  btc:
+    path: data/processed/btc_base.csv
+    frequency: minute
+
+  spy:
+    path: data/processed/spy_base.csv
+    frequency: daily
+
+features:
+  returns: [1, 5, 20]
+  volatility_window: 20
+  volume_zscore: 20
+
+validation:
+  method: walk_forward
+  train_window: 365
+  test_window: 30
+  purge_gap: 5
+
+model:
+  name: single_feature
+  feature: volume_z
+
+
+random_seed: 42
